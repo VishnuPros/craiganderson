@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Craig Anderson Ltd | Logistics Services Bangalore</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans&display=swap" rel="stylesheet">
+<style>
+/* Global Styles */
+body {margin:0;font-family:'Open Sans',sans-serif;color:#333;scroll-behavior:smooth;}
+a{text-decoration:none;color:inherit;}
+/* Header */
+header{background:#1A237E;color:white;padding:15px 50px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;}
+header nav a{margin-left:20px;font-weight:bold;color:white;}
+header nav a:hover{color:#FF6F00;}
+/* Mobile menu */
+.mobile-menu{display:none;cursor:pointer;}
+.mobile-menu div{width:25px;height:3px;background:white;margin:5px 0;}
+nav ul{display:flex;list-style:none;margin:0;padding:0;}
+nav ul li{margin-left:20px;}
+@media(max-width:768px){
+nav ul{display:none;flex-direction:column;background:#1A237E;width:100%;position:absolute;top:60px;left:0;}
+nav ul.show{display:flex;}
+.mobile-menu{display:block;}
+}
+/* Hero Section */
+.hero{background:url('https://images.unsplash.com/photo-1581092795363-0e133df1c64b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwxMjA3fDB8MHxzZWFyY2h8M3x8bG9naXN0aWNzfGVufDB8fDB8fA%3D%3D&ixlib=rb-4.0.3&q=80&w=1080') no-repeat center center/cover;color:white;height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+.hero h1{font-family:'Montserrat',sans-serif;font-size:3em;margin:0;}
+.hero p{font-size:1.2em;margin:10px 0 20px 0;}
+.hero button{background:#FF6F00;border:none;padding:12px 30px;color:white;font-size:1em;font-weight:bold;cursor:pointer;border-radius:5px;}
+.hero button:hover{background:#ff8f3f;}
+/* Sections */
+section{padding:80px 50px;opacity:0;transform:translateY(50px);transition:0.8s ease-out;}
+section.visible{opacity:1;transform:translateY(0);}
+section h2{font-family:'Montserrat',sans-serif;text-align:center;margin-bottom:50px;color:#1A237E;}
+.services, .fleet{display:flex;flex-wrap:wrap;justify-content:space-around;gap:30px;}
+.card{flex:1 1 250px;background:#f5f5f5;padding:30px;border-radius:10px;text-align:center;transition:transform 0.3s, box-shadow 0.3s;}
+.card:hover{transform:translateY(-10px);box-shadow:0 10px 20px rgba(0,0,0,0.2);}
+.card h3{color:#1A237E;}
+/* Tracking Form */
+.tracking form{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+.tracking input[type="text"]{padding:12px;width:250px;border:1px solid #ccc;border-radius:5px;}
+.tracking button{padding:12px 20px;border:none;background:#1A237E;color:white;font-weight:bold;cursor:pointer;border-radius:5px;}
+.tracking button:hover{background:#303f9f;}
+.tracking .status{margin-top:20px;text-align:center;font-weight:bold;}
+/* Contact Form */
+.contact form{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:15px;}
+.contact input,.contact textarea{padding:12px;border:1px solid #ccc;border-radius:5px;width:100%;resize:none;}
+.contact button{background:#FF6F00;border:none;padding:12px;color:white;font-weight:bold;cursor:pointer;border-radius:5px;}
+.contact button:hover{background:#ff8f3f;}
+/* Footer */
+footer{background:#1A237E;color:white;padding:30px 50px;text-align:center;}
+/* Sticky Quote Button */
+#quoteBtn{position:fixed;bottom:30px;right:30px;background:#FF6F00;color:white;padding:15px 20px;font-weight:bold;border:none;border-radius:50px;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,0.3);z-index:100;}
+#quoteForm{display:none;position:fixed;bottom:100px;right:30px;background:white;padding:30px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.3);z-index:101;width:300px;}
+#quoteForm input,#quoteForm textarea{width:100%;margin-bottom:10px;padding:10px;border:1px solid #ccc;border-radius:5px;}
+#quoteForm button{background:#1A237E;color:white;padding:10px;border:none;border-radius:5px;cursor:pointer;width:100%;}
+#quoteForm button:hover{background:#303f9f;}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo"><h2>Craig Anderson Ltd</h2></div>
+<div class="mobile-menu" onclick="toggleMenu()"><div></div><div></div><div></div></div>
+<nav>
+<ul id="navList">
+<li><a href="#about">About Us</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#fleet">Fleet</a></li>
+<li><a href="#tracking">Tracking</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero visible">
+<h1>Reliable Logistics Solutions Across India</h1>
+<p>Efficient, Secure, and Timely Delivery Services from Electronic City, Bangalore</p>
+<button onclick="openQuote()">Get a Quote</button>
+</section>
+
+<section id="about">
+<h2>About Us</h2>
+<p style="text-align:center; max-width: 800px; margin:0 auto;">Founded in 2010, Craig Anderson Ltd provides top-notch logistics services from Electronic City, Bangalore. Our mission is to make logistics simple, fast, and reliable for businesses across India.</p>
+</section>
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="services">
+<div class="card"><h3>Road Transport</h3><p>Full truckload, LTL, and express deliveries with real-time tracking.</p></div>
+<div class="card"><h3>Warehousing & Distribution</h3><p>Secure storage and inventory management solutions tailored for your business.</p></div>
+<div class="card"><h3>Freight Forwarding</h3><p>Domestic and international freight solutions for seamless transport.</p></div>
+<div class="card"><h3>Supply Chain Solutions</h3><p>Customized supply chain management to enhance efficiency and reduce costs.</p></div>
+</div>
+</section>
+
+<section id="fleet">
+<h2>Our Fleet</h2>
+<div class="fleet">
+<div class="card"><h3>Trucks & Trailers</h3><p>Modern fleet with GPS tracking and safety compliance.</p></div>
+<div class="card"><h3>Vans & Light Vehicles</h3><p>For quick deliveries and smaller shipments within cities.</p></div>
+<div class="card"><h3>Special Cargo Vehicles</h3><p>Specialized vehicles for fragile and high-value goods.</p></div>
+</div>
+</section>
+
+<section id="tracking">
+<h2>Track Your Shipment</h2>
+<div class="tracking">
+<form onsubmit="simulateTracking(event)">
+<input type="text" id="trackingNumber" placeholder="Enter Tracking Number" required>
+<button type="submit">Track</button>
+</form>
+<div class="status" id="trackingStatus"></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<div class="contact">
+<form>
+<input type="text" placeholder="Name" required>
+<input type="email" placeholder="Email" required>
+<input type="text" placeholder="Phone" required>
+<textarea rows="5" placeholder="Your Message" required></textarea>
+<button type="submit">Send Message</button>
+</form>
+<p style="text-align:center; margin-top:20px;">Address: Electronic City, Bangalore, India | Phone: +91-XXXXXXXXXX | Email: info@craiganderson.in</p>
+</div>
+</section>
+
+<!-- Sticky Quote Button -->
+<button id="quoteBtn" onclick="openQuote()">Get a Quote</button>
+<div id="quoteForm">
+<h3>Request a Quote</h3>
+<input type="text" placeholder="Name" required>
+<input type="email" placeholder="Email" required>
+<input type="text" placeholder="Phone" required>
+<textarea rows="3" placeholder="Details" required></textarea>
+<button onclick="closeQuote()">Submit</button>
+</div>
+
+<footer>
+&copy; 2025 Craig Anderson Ltd. All rights reserved.
+</footer>
+
+<script>
+// Smooth scroll reveal
+window.addEventListener('scroll', function(){
+    document.querySelectorAll('section').forEach(section=>{
+        const top = section.getBoundingClientRect().top;
+        if(top < window.innerHeight - 100){section.classList.add('visible');}
+    });
+});
+// Mobile menu toggle
+function toggleMenu(){document.getElementById('navList').classList.toggle('show');}
+// Quote Form
+function openQuote(){document.getElementById('quoteForm').style.display='block';}
+function closeQuote(){document.getElementById('quoteForm').style.display='none';}
+// Tracking simulation
+function simulateTracking(e){
+    e.preventDefault();
+    const number=document.getElementById('trackingNumber').value;
+    const status=['Shipment Received','In Transit','Out for Delivery','Delivered'];
+    const randomStatus=status[Math.floor(Math.random()*status.length)];
+    document.getElementById('trackingStatus').innerText=`Tracking #${number}: ${randomStatus}`;
+}
+</script>
+
+</body>
+</html>
